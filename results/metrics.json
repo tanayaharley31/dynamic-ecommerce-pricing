@@ -1,0 +1,119 @@
+{
+  "n_features": 40,
+  "train_rows": 81562,
+  "test_rows": 20391,
+  "test_start": "2018-05-25 15:17:39",
+  "best_params": {
+    "n_estimators": 250,
+    "max_depth": 8,
+    "learning_rate": 0.031674063118237505,
+    "subsample": 0.8056937753654446,
+    "colsample_bytree": 0.7962072844310213,
+    "min_child_weight": 2
+  },
+  "results": {
+    "all_sales": {
+      "xgboost": {
+        "n": 20391,
+        "mae": 26.086797087772837,
+        "median_ape": 0.0058511495590209284,
+        "within_5pct": 0.6233142072482958,
+        "within_10pct": 0.6830954833014565,
+        "n_price_moves": 8544,
+        "direction_accuracy_on_moves": 0.6776685393258427
+      },
+      "last_price_baseline": {
+        "n": 20391,
+        "mae": 29.868121716136496,
+        "median_ape": 0.0,
+        "within_5pct": 0.625619145701535,
+        "within_10pct": 0.6773576577902015,
+        "n_price_moves": 8544
+      }
+    },
+    "products_with_history": {
+      "xgboost": {
+        "n": 14124,
+        "mae": 3.194150815363335,
+        "median_ape": 0.0013141930103302306,
+        "within_5pct": 0.868167657887284,
+        "within_10pct": 0.9208439535542339,
+        "n_price_moves": 2423,
+        "direction_accuracy_on_moves": 0.6037969459347916
+      },
+      "last_price_baseline": {
+        "n": 14124,
+        "mae": 2.962116256018125,
+        "median_ape": 0.0,
+        "within_5pct": 0.8717077315208156,
+        "within_10pct": 0.920065137354857,
+        "n_price_moves": 2423
+      }
+    },
+    "first_ever_sale": {
+      "xgboost": {
+        "n": 6267,
+        "mae": 77.68018083621894,
+        "median_ape": 0.38145222592816447,
+        "within_5pct": 0.07148555927876177,
+        "within_10pct": 0.1472794000319132,
+        "n_price_moves": 6121,
+        "direction_accuracy_on_moves": 0.7069106355170723
+      },
+      "last_price_baseline": {
+        "n": 6267,
+        "mae": 90.50645283448847,
+        "median_ape": 0.46893039049235996,
+        "within_5pct": 0.07100686133716291,
+        "within_10pct": 0.13036540609542047,
+        "n_price_moves": 6121
+      }
+    }
+  },
+  "retraining_seconds": {
+    "without_feature_cache": 5.779859666999982,
+    "with_feature_cache": 4.4929604159997325
+  },
+  "top_shap_features": [
+    {
+      "feature": "weight_g",
+      "mean_abs_shap": 0.039585500955581665
+    },
+    {
+      "feature": "reference_price",
+      "mean_abs_shap": 0.022379117086529732
+    },
+    {
+      "feature": "prod_last",
+      "mean_abs_shap": 0.0213052686303854
+    },
+    {
+      "feature": "market_vs_seller",
+      "mean_abs_shap": 0.018667027354240417
+    },
+    {
+      "feature": "desc_len",
+      "mean_abs_shap": 0.01295171957463026
+    },
+    {
+      "feature": "volume_cm3",
+      "mean_abs_shap": 0.011224900372326374
+    },
+    {
+      "feature": "seller_mean",
+      "mean_abs_shap": 0.008753799833357334
+    },
+    {
+      "feature": "density",
+      "mean_abs_shap": 0.00742813665419817
+    },
+    {
+      "feature": "seller_vs_cat",
+      "mean_abs_shap": 0.006934269797056913
+    },
+    {
+      "feature": "photos",
+      "mean_abs_shap": 0.006115758325904608
+    }
+  ]
+}

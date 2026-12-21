@@ -1,0 +1,9 @@
+pandas
+numpy
+pyarrow
+scikit-learn
+xgboost
+optuna
+shap
+matplotlib
+pytest
