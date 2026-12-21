@@ -50,6 +50,25 @@
         "n_price_moves": 2423
       }
     },
+    "seller_sold_product_before": {
+      "xgboost": {
+        "n": 13652,
+        "mae": 2.7627921097961616,
+        "median_ape": 0.0012266635894775534,
+        "within_5pct": 0.8855112803984764,
+        "within_10pct": 0.9323908584822737,
+        "n_price_moves": 2035,
+        "direction_accuracy_on_moves": 0.6
+      },
+      "last_price_baseline": {
+        "n": 13652,
+        "mae": 2.473072077351304,
+        "median_ape": 0.0,
+        "within_5pct": 0.8878552593026663,
+        "within_10pct": 0.9315118663932025,
+        "n_price_moves": 2035
+      }
+    },
     "first_ever_sale": {
       "xgboost": {
         "n": 6267,
@@ -71,8 +90,9 @@
     }
   },
   "retraining_seconds": {
-    "without_feature_cache": 5.779859666999982,
-    "with_feature_cache": 4.4929604159997325
+    "without_feature_cache": 2.609277749999819,
+    "with_feature_cache": 1.204484167001283,
+    "reduction": 0.5383840731400227
   },
   "top_shap_features": [
     {

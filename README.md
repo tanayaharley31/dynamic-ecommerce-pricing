@@ -10,6 +10,8 @@ walk-forward validation, and each recommendation can be explained with a SHAP wa
 |---|---|---|---|---|
 | Products sold before (14,124) | XGBoost | 86.8% | 92.1% | 3.19 |
 | | Last price | 87.2% | 92.0% | 2.96 |
+| Same seller sold it before (13,652) | XGBoost | 88.6% | 93.2% | 2.76 |
+| | Last price | 88.8% | 93.2% | 2.47 |
 | First-ever sale (6,267) | XGBoost | 7.1% | 14.7% | 77.68 |
 | | Seller or category average | 7.1% | 13.0% | 90.51 |
 | All (20,391) | XGBoost | 62.3% | 68.3% | 26.09 |
@@ -19,7 +21,7 @@ walk-forward validation, and each recommendation can be explained with a SHAP wa
   rarely move, so the high within-5% figure mostly reflects stability.
 - **The model helps with new products**, cutting the average error by 14%.
 - When a price did move by more than 1%, the model called the direction correctly 68% of the time.
-- Caching engineered features cut a retraining run from 5.8 s to 4.5 s (22%).
+- Caching engineered features cut a retraining run from 2.6 s to 1.2 s (54%, median of 5 runs, tuning excluded).
 
 ![Example explanation](results/waterfall_1.png)
 

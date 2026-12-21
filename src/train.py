@@ -52,6 +52,16 @@ def evaluate(actual, predicted, reference) -> dict:
             "direction_accuracy_on_moves": float(direction.mean()) if moved.any() else None}
 
 
+def median_seconds(fn, repeats=5) -> float:
+    """Median of several runs: a single timing swings widely with machine load."""
+    times = []
+    for _ in range(repeats):
+        start = time.perf_counter()
+        fn()
+        times.append(time.perf_counter() - start)
+    return float(np.median(times))
+
+
 def tune(X, price, n_trials):
     folds = list(TimeSeriesSplit(n_splits=4).split(X))
 
@@ -95,34 +105,31 @@ def explain(model, X, table, n=3):
 
 def main(n_trials):
     RESULTS.mkdir(exist_ok=True)
-    start = time.perf_counter()
-    feature_table(use_cache=False)
-    build_seconds = time.perf_counter() - start
-    start = time.perf_counter()
-    table = feature_table()
-    cached_seconds = time.perf_counter() - start
+    table = feature_table(use_cache=False)
 
     X, price = table.drop(columns=NON_FEATURES), table["price"]
     cut = int(len(table) * 0.8)  # table is sorted by time
     Xtr, Xte, ptr, pte = X.iloc[:cut], X.iloc[cut:], price.iloc[:cut], price.iloc[cut:]
     params = tune(Xtr, ptr, n_trials)
-    start = time.perf_counter()
     model = fit(params, Xtr, ptr)
-    fit_seconds = time.perf_counter() - start
     pred, ref = predict(model, Xte), Xte["reference_price"].to_numpy()
 
     seen = (Xte["prod_n_prior"] > 0).to_numpy()
     report = {"n_features": X.shape[1], "train_rows": cut, "test_rows": len(Xte),
               "test_start": str(table["ts"].iloc[cut]), "best_params": params, "results": {}}
     for name, mask in {"all_sales": np.ones(len(Xte), bool), "products_with_history": seen,
+                       "seller_sold_product_before": (Xte["pair_n_prior"] > 0).to_numpy(),
                        "first_ever_sale": ~seen}.items():
         report["results"][name] = {
             "xgboost": evaluate(pte[mask], pred[mask], ref[mask]),
             "last_price_baseline": evaluate(pte[mask], ref[mask], ref[mask])}
         report["results"][name]["last_price_baseline"].pop("direction_accuracy_on_moves")
-    report["retraining_seconds"] = {
-        "without_feature_cache": build_seconds + fit_seconds,
-        "with_feature_cache": cached_seconds + fit_seconds}
+    build = median_seconds(lambda: feature_table(use_cache=False))
+    load = median_seconds(feature_table)
+    train = median_seconds(lambda: fit(params, Xtr, ptr))
+    report["retraining_seconds"] = {"without_feature_cache": build + train,
+                                    "with_feature_cache": load + train,
+                                    "reduction": 1 - (load + train) / (build + train)}
     report["top_shap_features"] = explain(model, Xte, table)
     (RESULTS / "metrics.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
